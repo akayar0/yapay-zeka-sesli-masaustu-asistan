@@ -4,6 +4,14 @@ Windows masaüstü için **Python**, **PySide6**, **Google Gemini API (Function 
 
 Sorularınızı hem **sesli** hem **yazılı** alabilir; isteğe bağlı olarak **ekran görüntünüzü** analiz edebilir; bilgisayarınızın canlı sistem verilerini okuyabilir; tüm disklerinizde dosya arayıp taşıyabilir ve Windows ayarları/uygulamalarını tek komutla açarak **doğal Türkçe sesle** ve **ekranda adım adım rehberle** yanıt verir.
 
+## 📸 Ekran Görüntüleri
+
+| Koyu Tema (Soft Dark) | Aydınlık Tema (Soft Light) |
+| :---: | :---: |
+| *Koyu tema ekran görüntüsünü buraya ekleyin* | *Aydınlık tema ekran görüntüsünü buraya ekleyin* |
+
+<!-- Ekran görüntüsü eklemek için GitHub'da README.md dosyasını düzenleyip (kalem ikonu) yukarıdaki yazıları silerek görselleri doğrudan sürükleyip bırakabilirsiniz. -->
+
 ## ✨ Öne Çıkan Özellikler
 
 - **Çift Giriş (Sesli & Yazılı)**:
