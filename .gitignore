@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+config.json
+chat_history.json
+.tts_cache/
+.pytest_cache/
+*.log
