@@ -85,6 +85,7 @@ class ChatHistoryStore:
         self.sessions.sort(key=lambda s: s.updated_at, reverse=True)
         # Makul sınır: en güncel 60 sohbeti tut
         payload = [asdict(s) for s in self.sessions[:60]]
+        self.storage_path.parent.mkdir(parents=True, exist_ok=True)
         self.storage_path.write_text(
             json.dumps(payload, ensure_ascii=False, indent=2),
             encoding="utf-8",

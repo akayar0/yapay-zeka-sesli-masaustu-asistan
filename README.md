@@ -1,16 +1,25 @@
 # 🎙 Yapay Zeka Destekli Masaüstü Sesli Asistan
 
+[![Windows İndir (.exe)](https://img.shields.io/badge/Windows_İndir-SesliAIAsistan.exe-5C7DF0?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/akayar0/yapay-zeka-sesli-masaustu-asistan/releases/latest/download/SesliAIAsistan.exe)
+[![GitHub Releases](https://img.shields.io/github/v/release/akayar0/yapay-zeka-sesli-masaustu-asistan?style=for-the-badge&label=Sürüm&color=4AB3A8)](https://github.com/akayar0/yapay-zeka-sesli-masaustu-asistan/releases/latest)
+
 Windows masaüstü için **Python**, **PySide6**, **Google Gemini API (Function Calling)**, **ElevenLabs** ve **Microsoft Edge TTS** ile geliştirilmiş modern yapay zeka destekli sesli asistan.
 
 Sorularınızı hem **sesli** hem **yazılı** alabilir; isteğe bağlı olarak **ekran görüntünüzü** analiz edebilir; bilgisayarınızın canlı sistem verilerini okuyabilir; tüm disklerinizde dosya arayıp taşıyabilir ve Windows ayarları/uygulamalarını tek komutla açarak **doğal Türkçe sesle** ve **ekranda adım adım rehberle** yanıt verir.
+
+## ⬇️ Hızlı İndirme (Kurulumsuz — Terminal Gerektirmez)
+
+Python veya herhangi bir kütüphane kurmadan doğrudan kullanmak için:
+
+1. **[SesliAIAsistan.exe dosyasını buradan indirin](https://github.com/akayar0/yapay-zeka-sesli-masaustu-asistan/releases/latest/download/SesliAIAsistan.exe)** *(veya [tüm sürümler sayfasına gidin](https://github.com/akayar0/yapay-zeka-sesli-masaustu-asistan/releases/latest))*.
+2. İndirdiğiniz **`SesliAIAsistan.exe`** dosyasına çift tıklayın *(ilk açılışta Windows SmartScreen uyarısı çıkarsa **Ek bilgi → Yine de çalıştır** seçin)*.
+3. İlk açılışta açılan pencereden ücretsiz [Google AI Studio (Gemini)](https://aistudio.google.com/apikey) API anahtarınızı yapıştırıp hemen kullanmaya başlayın.
 
 ## 📸 Ekran Görüntüleri
 
 | Koyu Tema (Soft Dark) | Aydınlık Tema (Soft Light) |
 | :---: | :---: |
 | <img width="1172" height="790" alt="Koyu Tema (Soft Dark)" src="https://github.com/user-attachments/assets/76ee6806-295d-4016-b88a-453dc942d51c" /> | <img width="1176" height="794" alt="Aydınlık Tema (Soft Light)" src="https://github.com/user-attachments/assets/35b506ee-402b-4f36-85b6-ef1a0a57cb7a" /> |
-
-<!-- Ekran görüntüsü eklemek için GitHub'da README.md dosyasını düzenleyip (kalem ikonu) yukarıdaki yazıları silerek görselleri doğrudan sürükleyip bırakabilirsiniz. -->
 
 ## ✨ Öne Çıkan Özellikler
 
@@ -41,6 +50,7 @@ Sorularınızı hem **sesli** hem **yazılı** alabilir; isteğe bağlı olarak 
 
 ```text
 ├── main.py                      # Uygulama giriş noktası
+├── build_exe.py                 # Tek dosya Windows .exe derleyici (PyInstaller)
 ├── baslat.bat                   # Tek tıkla başlatma betiği
 ├── masaustune_kisayol_ekle.py   # Masaüstüne özel simgeli kısayol oluşturucu
 ├── requirements.txt             # Python bağımlılıkları
@@ -65,7 +75,7 @@ Sorularınızı hem **sesli** hem **yazılı** alabilir; isteğe bağlı olarak 
     └── test_app.py              # Çekirdek ve arayüz birim testleri
 ```
 
-## 🚀 Kurulum
+## 🛠 Geliştiriciler İçin Kurulum (Kaynak Koddan)
 
 1. Depoyu klonlayın ve klasöre girin:
 
@@ -97,6 +107,13 @@ Copy-Item .env.example .env
 
 ```powershell
 .\.venv\Scripts\python masaustune_kisayol_ekle.py
+```
+
+Tek dosya Windows `.exe` derlemek için:
+
+```powershell
+.\.venv\Scripts\python -m pip install pyinstaller
+.\.venv\Scripts\python build_exe.py
 ```
 
 ## 🧪 Testleri Çalıştırma

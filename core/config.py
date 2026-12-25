@@ -4,14 +4,40 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Optional
 
 from dotenv import load_dotenv
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-ASSETS_DIR = BASE_DIR / "assets"
+
+def _resolve_dirs() -> tuple[Path, Path]:
+    """Kaynak (salt-okunur) ve kullanıcı veri (yazılabilir) dizinlerini belirler.
+
+    PyInstaller ile tek dosya (.exe) paketlendiğinde:
+    - Kaynaklar (ikonlar vb.) geçici `_MEIPASS` klasöründen okunur.
+    - Kalıcı ayarlar (.env, config.json, chat_history.json) varsayılan olarak
+      `%LOCALAPPDATA%\\SesliAIAsistan` içinde saklanır (masaüstünü kirletmez).
+      Eğer .exe yanında zaten `.env` veya `config.json` varsa taşınabilir mod kullanılır.
+    """
+    if getattr(sys, "frozen", False):
+        resource_dir = Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent))
+        exe_dir = Path(sys.executable).resolve().parent
+        if (exe_dir / ".env").exists() or (exe_dir / "config.json").exists():
+            data_dir = exe_dir
+        else:
+            local_app = os.environ.get("LOCALAPPDATA")
+            data_dir = (Path(local_app) / "SesliAIAsistan") if local_app else (Path.home() / ".sesli_ai_asistan")
+        data_dir.mkdir(parents=True, exist_ok=True)
+        return resource_dir, data_dir
+
+    project_root = Path(__file__).resolve().parent.parent
+    return project_root, project_root
+
+
+RESOURCE_DIR, BASE_DIR = _resolve_dirs()
+ASSETS_DIR = RESOURCE_DIR / "assets"
 APP_ICON_PNG = ASSETS_DIR / "app_icon.png"
 APP_ICON_ICO = ASSETS_DIR / "app_icon.ico"
 CONFIG_FILE = BASE_DIR / "config.json"
@@ -141,6 +167,7 @@ class AppConfig:
 
     def save(self) -> None:
         """Kalıcı ayarları ve izin tercihlerini config.json dosyasına yazar."""
+        CONFIG_FILE.parent.mkdir(parents=True, exist_ok=True)
         data = asdict(self)
         CONFIG_FILE.write_text(
             json.dumps(data, ensure_ascii=False, indent=2),
@@ -180,6 +207,7 @@ class AppConfig:
         if not updated:
             new_lines.append(f"{prefix}{clean_val}")
 
+        ENV_FILE.parent.mkdir(parents=True, exist_ok=True)
         ENV_FILE.write_text("\n".join(new_lines).strip() + "\n", encoding="utf-8")
 
     @classmethod

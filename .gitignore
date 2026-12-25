@@ -8,3 +8,6 @@ chat_history.json
 .tts_cache/
 .pytest_cache/
 *.log
+build/
+dist/
+*.spec
