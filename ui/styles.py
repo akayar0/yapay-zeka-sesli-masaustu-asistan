@@ -246,6 +246,16 @@ QLabel#BrandPill {
     font-weight: 700;
 }
 
+QLabel#VersionBadge {
+    background-color: rgba(148, 163, 184, 0.10);
+    color: #7E8FA8;
+    border: 1px solid rgba(203, 213, 225, 0.10);
+    border-radius: 7px;
+    padding: 1px 7px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
 QLabel#BadgeOk {
     background-color: rgba(110, 231, 183, 0.13);
     color: #86EFAC;
@@ -726,6 +736,16 @@ QLabel#BrandPill {
     padding: 2px 8px;
     font-size: 10px;
     font-weight: 700;
+}
+
+QLabel#VersionBadge {
+    background-color: rgba(100, 116, 139, 0.10);
+    color: #64748B;
+    border: 1px solid rgba(100, 116, 139, 0.18);
+    border-radius: 7px;
+    padding: 1px 7px;
+    font-size: 10px;
+    font-weight: 600;
 }
 
 QLabel#BadgeOk {

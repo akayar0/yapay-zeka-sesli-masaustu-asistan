@@ -490,8 +490,10 @@ Piliniz şu an yüzde seksen beş dolu ve sağlıklı görünüyor.
         )
         self.assertIsNotNone(search_card)
 
-        # Kenar çubuğunda Sohbet Geçmişi yanında eski '+ Yeni' butonu olmamalı
+        # Kenar çubuğunda Sohbet Geçmişi yanında eski '+ Yeni' butonu olmamalı ve sürüm etiketi görünmeli
         self.assertTrue(all(btn.text().strip() != "+ Yeni" for btn in win.findChildren(SoftButton)))
+        from core.config import APP_VERSION
+        self.assertEqual(win.version_lbl.text(), f"v{APP_VERSION}")
 
         settings = SettingsDialog(config, win)
         self.assertIsNotNone(settings)

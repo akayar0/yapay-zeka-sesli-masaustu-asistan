@@ -9,7 +9,7 @@ import sys
 from PySide6.QtGui import QFont, QIcon
 from PySide6.QtWidgets import QApplication
 
-from core.config import APP_ICON_ICO, APP_ICON_PNG, AppConfig
+from core.config import APP_ICON_ICO, APP_ICON_PNG, APP_VERSION, AppConfig
 from ui.main_window import MainWindow
 from ui.styles import get_stylesheet, set_active_theme
 
@@ -31,6 +31,7 @@ def main() -> int:
 
     app = QApplication(sys.argv)
     app.setApplicationName("Sesli AI Asistan")
+    app.setApplicationVersion(APP_VERSION)
     app.setOrganizationName("SesliAsistan")
     app.setFont(QFont("Segoe UI", 10))
 

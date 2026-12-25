@@ -30,7 +30,7 @@ from PySide6.QtWidgets import (
 from core.ai_engine import AssistantResponse, GeminiAssistantEngine
 from core.audio_input import VoiceRecorderThread, test_microphone
 from core.chat_history import ChatHistoryStore, format_session_time
-from core.config import APP_ICON_ICO, APP_ICON_PNG, AppConfig
+from core.config import APP_ICON_ICO, APP_ICON_PNG, APP_VERSION, AppConfig
 from core.screen_capture import CapturedScreen, capture_screen
 from core.system_info import get_live_sidebar_snapshot
 from core.tts_engine import TTSSynthesizerThread, cleanup_tts_cache, fetch_elevenlabs_voices
@@ -389,6 +389,16 @@ class MainWindow(QMainWindow):
         bottom_row.addWidget(new_bottom_btn, 1)
         bottom_row.addWidget(settings_btn, 1)
         layout.addLayout(bottom_row)
+
+        # Sol alt köşede sade sürüm etiketi
+        ver_row = QHBoxLayout()
+        ver_row.setContentsMargins(2, 0, 2, 0)
+        self.version_lbl = QLabel(f"v{APP_VERSION}")
+        self.version_lbl.setObjectName("VersionBadge")
+        self.version_lbl.setToolTip(f"Sesli AI Asistan sürüm v{APP_VERSION}")
+        ver_row.addWidget(self.version_lbl)
+        ver_row.addStretch()
+        layout.addLayout(ver_row)
 
         return sidebar
 

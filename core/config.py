@@ -44,6 +44,7 @@ CONFIG_FILE = BASE_DIR / "config.json"
 ENV_FILE = BASE_DIR / ".env"
 TTS_CACHE_DIR = BASE_DIR / ".tts_cache"
 
+APP_VERSION = "1.0.0"
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 DEPRECATED_MODELS = {

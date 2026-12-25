@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
 from core.ai_engine import GeminiAssistantEngine
 from core.audio_input import list_microphones
 from core.config import (
+    APP_VERSION,
     AVAILABLE_MODELS,
     AVAILABLE_VOICES,
     DEFAULT_ELEVENLABS_VOICES,
@@ -295,9 +296,15 @@ class SettingsDialog(QDialog):
         root.setContentsMargins(18, 16, 18, 16)
         root.setSpacing(12)
 
+        hdr_row = QHBoxLayout()
         title = QLabel("⚙ Asistan Ayarları")
         title.setObjectName("TitleMedium")
-        root.addWidget(title)
+        ver_pill = QLabel(f"v{APP_VERSION}")
+        ver_pill.setObjectName("VersionBadge")
+        hdr_row.addWidget(title)
+        hdr_row.addStretch()
+        hdr_row.addWidget(ver_pill, 0, Qt.AlignmentFlag.AlignVCenter)
+        root.addLayout(hdr_row)
 
         scroll = QScrollArea()
         scroll.setFrameShape(QFrame.Shape.NoFrame)
