@@ -8,7 +8,7 @@ Sorularınızı hem **sesli** hem **yazılı** alabilir; isteğe bağlı olarak 
 
 | Koyu Tema (Soft Dark) | Aydınlık Tema (Soft Light) |
 | :---: | :---: |
-| *Koyu tema ekran görüntüsünü buraya ekleyin* | *Aydınlık tema ekran görüntüsünü buraya ekleyin* |
+| <img width="1172" height="790" alt="Koyu Tema (Soft Dark)" src="https://github.com/user-attachments/assets/76ee6806-295d-4016-b88a-453dc942d51c" /> | <img width="1176" height="794" alt="Aydınlık Tema (Soft Light)" src="https://github.com/user-attachments/assets/35b506ee-402b-4f36-85b6-ef1a0a57cb7a" /> |
 
 <!-- Ekran görüntüsü eklemek için GitHub'da README.md dosyasını düzenleyip (kalem ikonu) yukarıdaki yazıları silerek görselleri doğrudan sürükleyip bırakabilirsiniz. -->
 
